@@ -1,0 +1,23 @@
+# Working files
+PLAN.md
+HANDOVER.md
+.venv/
+__pycache__/
+tools/
+media/
+# Scripts stay private for now, except the topic rules, which the README points to
+scripts/*
+!scripts/topics.py
+
+# Raw and row-level data stays private: review text is never published
+data/bronze/
+data/silver/
+data/manual/
+data/validation/sample_300.csv
+data/validation/labels_*.txt
+
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+.env
+*.env

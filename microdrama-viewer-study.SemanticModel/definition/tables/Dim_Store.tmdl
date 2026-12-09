@@ -1,0 +1,24 @@
+/// App stores.
+table Dim_Store
+	lineageTag: 6d74439a-ec7c-5e8b-b408-6dfca913afb9
+
+	column Store
+		dataType: string
+		lineageTag: 24e9db8a-fc95-54e5-b2a8-ffd856188e2a
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Store.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Store", type text}}, "en-US")
+				in
+				    Typed
+
+		annotation PBI_ResultType = Table
+

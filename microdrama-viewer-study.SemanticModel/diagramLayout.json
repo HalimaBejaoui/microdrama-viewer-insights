@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1527.7694855470888,
+            "y": 506.13681180952119
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "b67855b3-3003-5202-a2ba-2ba3cd40c441",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 273.76113162605708,
+            "y": 479.94962608085689
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "dadf3a8a-b8fe-5cc9-ba46-aea1170d9f90",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 910.714357867703,
+            "y": 478.04730575212227
+          },
+          "nodeIndex": "Dim_App",
+          "nodeLineageTag": "093ec4ec-3026-5813-b363-640daac7f3a0",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 414.89592072271012,
+            "y": 178.83840911746063
+          },
+          "nodeIndex": "Dim_Country",
+          "nodeLineageTag": "a9bad8c7-7ae1-5b4b-a6ce-5dbd02fc3975",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 624.10782013712947,
+            "y": 997.30790304908464
+          },
+          "nodeIndex": "Dim_Rating",
+          "nodeLineageTag": "abb9c778-255a-516b-b7df-45d8f25a8849",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.10056573666691,
+            "y": 1145.92224402872
+          },
+          "nodeIndex": "Dim_Store",
+          "nodeLineageTag": "6d74439a-ec7c-5e8b-b408-6dfca913afb9",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 1014.2736236190424
+          },
+          "nodeIndex": "Dim_Topic",
+          "nodeLineageTag": "fad98b4d-ea3f-5880-aa48-dddea2b4c4e5",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 716.213817229182,
+            "y": 128.7212554491739
+          },
+          "nodeIndex": "Fact_InAppPrice",
+          "nodeLineageTag": "3d2fe692-91bf-5253-880d-e9f1ddd70cbb",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 198.30281640389671,
+            "y": -50
+          },
+          "nodeIndex": "Fact_NetflixPrice",
+          "nodeLineageTag": "1acb2dc3-56dd-5ef1-a3b1-eeae46b77f21",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1197.7692473032105,
+            "y": 204.17013020392346
+          },
+          "nodeIndex": "Fact_PriceCheck",
+          "nodeLineageTag": "1cfa832d-a33d-55f6-9f24-e4048ab2c42f",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 623.998961171356,
+            "y": 480.29348978177143
+          },
+          "nodeIndex": "Fact_ReviewCount",
+          "nodeLineageTag": "57171bf6-afff-57cc-85af-d24f9370e580",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1293.7694855470891,
+            "y": 529.755140017267
+          },
+          "nodeIndex": "Fact_Series",
+          "nodeLineageTag": "35dca065-3694-5e61-96f9-a63c1c10c863",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.07921643502561,
+            "y": 769.78663742112269
+          },
+          "nodeIndex": "Fact_TopicCount",
+          "nodeLineageTag": "58bab7e7-5ba6-5795-8a98-83b7927dc682",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

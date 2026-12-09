@@ -1,0 +1,20 @@
+Country Code,Plan,Price Local,Price USD
+us,Standard with ads,8.99,8.99
+us,Standard,19.99,19.99
+us,Premium,26.99,26.99
+gb,Standard,13.99,18.26
+gb,Premium,20.99,27.4
+ca,Standard with ads,7.99,5.6
+ca,Standard,18.99,13.32
+ca,Premium,23.99,16.83
+au,Standard with ads,9.99,6.64
+au,Standard,20.99,13.96
+au,Premium,28.99,19.28
+ph,Mobile,169.0,2.65
+ph,Basic,279.0,4.38
+ph,Standard,449.0,7.04
+ph,Premium,619.0,9.71
+in,Mobile,149.0,1.61
+in,Basic,199.0,2.15
+in,Standard,499.0,5.39
+in,Premium,649.0,7.02

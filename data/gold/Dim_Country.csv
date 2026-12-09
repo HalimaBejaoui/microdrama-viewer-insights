@@ -1,0 +1,8 @@
+Country Code,Country,Country Order,Currency,USD per Local,GNI per Person USD,Daily Income USD
+us,United States,1,USD,1.0,88810.0,243.32
+gb,United Kingdom,2,GBP,1.305551,54550.0,149.45
+ca,Canada,3,CAD,0.70141,56420.0,154.58
+au,Australia,4,AUD,0.664938,64120.0,175.67
+ph,Philippines,5,PHP,0.015683,4850.0,13.29
+in,India,6,INR,0.010811,2760.0,7.56
+global,Google Play (all countries),7,,,,

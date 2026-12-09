@@ -1,0 +1,64 @@
+relationship Fact_ReviewCount_Dim_App
+	fromColumn: Fact_ReviewCount.App
+	toColumn: Dim_App.App
+
+relationship Fact_TopicCount_Dim_App
+	fromColumn: Fact_TopicCount.App
+	toColumn: Dim_App.App
+
+relationship Fact_Series_Dim_App
+	fromColumn: Fact_Series.App
+	toColumn: Dim_App.App
+
+relationship Fact_InAppPrice_Dim_App
+	fromColumn: Fact_InAppPrice.App
+	toColumn: Dim_App.App
+
+relationship Fact_PriceCheck_Dim_App
+	fromColumn: Fact_PriceCheck.App
+	toColumn: Dim_App.App
+
+relationship Fact_ReviewCount_Dim_Country
+	fromColumn: Fact_ReviewCount.'Country Code'
+	toColumn: Dim_Country.'Country Code'
+
+relationship Fact_TopicCount_Dim_Country
+	fromColumn: Fact_TopicCount.'Country Code'
+	toColumn: Dim_Country.'Country Code'
+
+relationship Fact_InAppPrice_Dim_Country
+	fromColumn: Fact_InAppPrice.'Country Code'
+	toColumn: Dim_Country.'Country Code'
+
+relationship Fact_NetflixPrice_Dim_Country
+	fromColumn: Fact_NetflixPrice.'Country Code'
+	toColumn: Dim_Country.'Country Code'
+
+relationship Fact_ReviewCount_Date
+	fromColumn: Fact_ReviewCount.Month
+	toColumn: Date.Date
+
+relationship Fact_TopicCount_Date
+	fromColumn: Fact_TopicCount.Month
+	toColumn: Date.Date
+
+relationship Fact_ReviewCount_Dim_Rating
+	fromColumn: Fact_ReviewCount.Rating
+	toColumn: Dim_Rating.Rating
+
+relationship Fact_TopicCount_Dim_Rating
+	fromColumn: Fact_TopicCount.Rating
+	toColumn: Dim_Rating.Rating
+
+relationship Fact_ReviewCount_Dim_Store
+	fromColumn: Fact_ReviewCount.Store
+	toColumn: Dim_Store.Store
+
+relationship Fact_TopicCount_Dim_Store
+	fromColumn: Fact_TopicCount.Store
+	toColumn: Dim_Store.Store
+
+relationship Fact_TopicCount_Dim_Topic
+	fromColumn: Fact_TopicCount.Topic
+	toColumn: Dim_Topic.Topic
+

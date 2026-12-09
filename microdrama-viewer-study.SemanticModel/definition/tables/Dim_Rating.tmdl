@@ -1,0 +1,41 @@
+/// Star ratings.
+table Dim_Rating
+	lineageTag: abb9c778-255a-516b-b7df-45d8f25a8849
+
+	column Rating
+		dataType: int64
+		lineageTag: dccb6799-863a-5aef-a3f7-f2a482d24a5a
+		summarizeBy: none
+		sourceColumn: Rating
+
+		annotation SummarizationSetBy = User
+
+	column 'Rating Label'
+		dataType: string
+		lineageTag: 9f4d139e-a251-5706-9b6d-e72c92c1f12b
+		summarizeBy: none
+		sourceColumn: Rating Label
+		sortByColumn: Rating
+
+		annotation SummarizationSetBy = User
+
+	column Sentiment
+		dataType: string
+		lineageTag: e6457991-1f8e-5a3c-8e42-7fd3f0943b8b
+		summarizeBy: none
+		sourceColumn: Sentiment
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Rating = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Rating.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Rating", Int64.Type}, {"Rating Label", type text}, {"Sentiment", type text}}, "en-US")
+				in
+				    Typed
+
+		annotation PBI_ResultType = Table
+

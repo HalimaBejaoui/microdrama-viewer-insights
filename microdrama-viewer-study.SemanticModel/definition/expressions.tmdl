@@ -1,0 +1,6 @@
+/// Folder that holds the model-ready CSV files.
+expression DataFolder = "C:\my projects\microdrama-viewer-study\data\gold\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9ebb1380-1432-59e3-aedd-6018361a99f1
+
+	annotation PBI_ResultType = Text
+

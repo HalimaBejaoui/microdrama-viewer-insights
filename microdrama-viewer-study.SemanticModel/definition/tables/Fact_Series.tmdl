@@ -1,0 +1,144 @@
+/// Series listed on the ReelShort and DramaBox websites, with the episode where payment starts. Collected 2 Dec 2026.
+table Fact_Series
+	lineageTag: 35dca065-3694-5e61-96f9-a63c1c10c863
+
+	column App
+		dataType: string
+		isHidden
+		lineageTag: d19a6c38-0e3c-5597-aee3-f4bd3b321264
+		summarizeBy: none
+		sourceColumn: App
+
+		annotation SummarizationSetBy = User
+
+	column 'Series ID'
+		dataType: string
+		isHidden
+		lineageTag: a910dac7-cdff-54ad-b694-3f8d7ca498ab
+		summarizeBy: none
+		sourceColumn: Series ID
+
+		annotation SummarizationSetBy = User
+
+	column Series
+		dataType: string
+		lineageTag: cd425927-8749-5103-89a0-1d588e743e83
+		summarizeBy: none
+		sourceColumn: Series
+
+		annotation SummarizationSetBy = User
+
+	column Episodes
+		dataType: int64
+		isHidden
+		lineageTag: f8fe28bc-0898-51c2-986c-9836f8fa1290
+		summarizeBy: none
+		sourceColumn: Episodes
+
+		annotation SummarizationSetBy = User
+
+	column 'Free Episodes'
+		dataType: int64
+		isHidden
+		lineageTag: 89af8a08-8f56-5e90-abf3-42e78d6627ca
+		summarizeBy: none
+		sourceColumn: Free Episodes
+
+		annotation SummarizationSetBy = User
+
+	column 'Locked Episodes'
+		dataType: int64
+		isHidden
+		lineageTag: 19beaaa2-a206-5132-ad43-378158fe63f2
+		summarizeBy: none
+		sourceColumn: Locked Episodes
+
+		annotation SummarizationSetBy = User
+
+	column 'Free Share'
+		dataType: double
+		isHidden
+		lineageTag: 103dfb2d-224c-5a52-ae07-46725763f228
+		summarizeBy: none
+		sourceColumn: Free Share
+
+		annotation SummarizationSetBy = User
+
+	column Views
+		dataType: double
+		isHidden
+		lineageTag: 50b9ade6-d301-501a-b57d-b75c40cc4fac
+		summarizeBy: none
+		sourceColumn: Views
+
+		annotation SummarizationSetBy = User
+
+	column Followers
+		dataType: double
+		isHidden
+		lineageTag: 9c66719d-8789-59ca-9048-bfb32ec98f5a
+		summarizeBy: none
+		sourceColumn: Followers
+
+		annotation SummarizationSetBy = User
+
+	column 'Views Band'
+		dataType: string
+		lineageTag: 12eae725-622d-5ad0-b40e-bbaf222402d5
+		summarizeBy: none
+		sourceColumn: Views Band
+		sortByColumn: 'Views Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column Released
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: d0344b5b-5b63-5074-9d3d-4a1fde2dc62d
+		summarizeBy: none
+		sourceColumn: Released
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Episode 1 Seconds'
+		dataType: double
+		isHidden
+		lineageTag: de859c81-388e-5e66-b4c3-1b2626acd7a8
+		summarizeBy: none
+		sourceColumn: Episode 1 Seconds
+
+		annotation SummarizationSetBy = User
+
+	column Tags
+		dataType: string
+		isHidden
+		lineageTag: e0dd378c-f649-5965-bc8e-dcc9aa93727a
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = User
+
+	column 'Views Band Order'
+		dataType: int64
+		isHidden
+		lineageTag: 58ea3057-7b3a-59ba-90c8-73f3006d59b2
+		summarizeBy: none
+		sourceColumn: Views Band Order
+
+		annotation SummarizationSetBy = User
+
+	partition Fact_Series = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_Series.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"App", type text}, {"Series ID", type text}, {"Series", type text}, {"Episodes", Int64.Type}, {"Free Episodes", Int64.Type}, {"Locked Episodes", Int64.Type}, {"Free Share", type number}, {"Views", type number}, {"Followers", type number}, {"Views Band", type text}, {"Views Band Order", Int64.Type}, {"Released", type date}, {"Episode 1 Seconds", type number}, {"Tags", type text}}, "en-US")
+				in
+				    Typed
+
+		annotation PBI_ResultType = Table
+

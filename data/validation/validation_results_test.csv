@@ -1,0 +1,11 @@
+topic,manual_count,rule_count,true_pos,precision,recall,f1
+Paywall & Coins,43,42,35,0.833,0.814,0.824
+Price & Value,17,13,12,0.923,0.706,0.8
+Ads,46,48,44,0.917,0.957,0.936
+Subscription & Billing,18,18,17,0.944,0.944,0.944
+Trust & Scam,28,21,21,1.0,0.75,0.857
+Story & Content,49,49,37,0.755,0.755,0.755
+App Problems,16,7,4,0.571,0.25,0.348
+Translation & Dubbing,0,0,0,,,
+AI-made Content,3,3,3,1.0,1.0,1.0
+Customer Support,3,3,3,1.0,1.0,1.0

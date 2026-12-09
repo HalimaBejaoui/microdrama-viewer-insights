@@ -1,0 +1,79 @@
+/// App Store countries, plus one row for Google Play, which is not split by country.
+table Dim_Country
+	lineageTag: a9bad8c7-7ae1-5b4b-a6ce-5dbd02fc3975
+
+	column 'Country Code'
+		dataType: string
+		isHidden
+		lineageTag: c7cd37ec-f981-5940-a307-71a8e8f20091
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: 67065680-b6f6-512b-9666-9561950be0ec
+		summarizeBy: none
+		sourceColumn: Country
+		sortByColumn: 'Country Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Order'
+		dataType: int64
+		isHidden
+		lineageTag: 7aeec728-5d25-50e0-8c84-425fa003ee97
+		summarizeBy: none
+		sourceColumn: Country Order
+
+		annotation SummarizationSetBy = User
+
+	column Currency
+		dataType: string
+		isHidden
+		lineageTag: e2092e67-84d2-5eab-a661-a391cdf29b89
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = User
+
+	column 'USD per Local'
+		dataType: double
+		isHidden
+		lineageTag: d49e11da-6749-5be9-9d46-763586e36007
+		summarizeBy: none
+		sourceColumn: USD per Local
+
+		annotation SummarizationSetBy = User
+
+	column 'GNI per Person USD'
+		dataType: double
+		isHidden
+		lineageTag: ef44f548-a9d8-534d-ba0e-be50c91a37fb
+		summarizeBy: none
+		sourceColumn: GNI per Person USD
+
+		annotation SummarizationSetBy = User
+
+	column 'Daily Income USD'
+		dataType: double
+		isHidden
+		lineageTag: 82782854-a622-5bca-a1e9-5c5cf6431344
+		summarizeBy: none
+		sourceColumn: Daily Income USD
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Country.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Country Code", type text}, {"Country", type text}, {"Country Order", Int64.Type}, {"Currency", type text}, {"USD per Local", type number}, {"GNI per Person USD", type number}, {"Daily Income USD", type number}}, "en-US")
+				in
+				    Typed
+
+		annotation PBI_ResultType = Table
+

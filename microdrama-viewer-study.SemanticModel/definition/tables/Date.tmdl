@@ -1,0 +1,77 @@
+/// Calendar, December 2025 to November 2026. Marked as the date table.
+table Date
+	lineageTag: dadf3a8a-b8fe-5cc9-ba46-aea1170d9f90
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 91fa7fda-3960-5b8a-902a-1a6f4a56e6bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 185b9900-8bb3-596e-9a8c-66cf5c8a9dcb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: 3ed53f62-b662-52db-99bd-a8f77b5f5784
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 982a5d06-df41-5b36-b542-10a5812a57b7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: d86bd199-8435-5339-b8a6-5bca478bca48
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+		sortByColumn: 'Year Month Key'
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc673c71-518b-5170-9e25-a311317b8a2d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Key]
+
+		annotation SummarizationSetBy = User
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2025, 12, 1 ), DATE ( 2026, 11, 30 ) ),
+				    "Year", YEAR ( [Date] ), "Month", FORMAT ( [Date], "mmm" ), "Month No", MONTH ( [Date] ),
+				    "Year Month", FORMAT ( [Date], "mmm yy" ), "Year Month Key", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				)
+

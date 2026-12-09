@@ -1,0 +1,77 @@
+/// Review topics, with precision and recall measured on 150 individually labelled held-out reviews.
+table Dim_Topic
+	lineageTag: fad98b4d-ea3f-5880-aa48-dddea2b4c4e5
+
+	column Topic
+		dataType: string
+		lineageTag: 4771778a-fe2d-59b7-b822-0d578c3e2945
+		summarizeBy: none
+		sourceColumn: Topic
+		sortByColumn: 'Topic Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Topic Order'
+		dataType: int64
+		isHidden
+		lineageTag: 0dbc7476-9b82-5aba-8835-ad9db8bd2379
+		summarizeBy: none
+		sourceColumn: Topic Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Topic Group'
+		dataType: string
+		lineageTag: 9a038437-a75f-5063-bf86-479e6d0e8e40
+		summarizeBy: none
+		sourceColumn: Topic Group
+
+		annotation SummarizationSetBy = User
+
+	column Precision
+		dataType: double
+		isHidden
+		lineageTag: b16f13ae-bb63-5921-9f54-f2d6b837191c
+		summarizeBy: none
+		sourceColumn: Precision
+
+		annotation SummarizationSetBy = User
+
+	column Recall
+		dataType: double
+		isHidden
+		lineageTag: 9f50b447-2584-59bf-964c-8d3565b9bfed
+		summarizeBy: none
+		sourceColumn: Recall
+
+		annotation SummarizationSetBy = User
+
+	column 'Validation Count'
+		dataType: int64
+		isHidden
+		lineageTag: 767c8b18-c151-5fdb-85ed-3a859e2b2e6d
+		summarizeBy: none
+		sourceColumn: Validation Count
+
+		annotation SummarizationSetBy = User
+
+	column Reliable
+		dataType: string
+		lineageTag: 93b7fb46-4d49-598e-8cba-d6efe373169e
+		summarizeBy: none
+		sourceColumn: Reliable
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Topic = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Topic.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Topic", type text}, {"Topic Order", Int64.Type}, {"Topic Group", type text}, {"Precision", type number}, {"Recall", type number}, {"Validation Count", Int64.Type}, {"Reliable", type text}}, "en-US")
+				in
+				    Typed
+
+		annotation PBI_ResultType = Table
+

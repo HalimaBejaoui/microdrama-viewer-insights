@@ -1,0 +1,617 @@
+/// Home of every report measure, grouped in numbered display folders.
+table _Measures
+	lineageTag: b67855b3-3003-5202-a2ba-2ba3cd40c441
+
+	/// Public reviews collected.
+	measure Reviews = SUM ( Fact_ReviewCount[Reviews] )
+		formatString: #,0
+		displayFolder: 01 Reviews
+		lineageTag: f9fb2c24-1363-5051-8c43-734d0e4e84d1
+
+	/// English reviews of three words or more, the base for topic shares.
+	measure 'English Reviews' = CALCULATE ( [Reviews], Fact_ReviewCount[Language Group] = "English" )
+		formatString: #,0
+		displayFolder: 01 Reviews
+		lineageTag: 620900cb-12fc-5df7-8b68-b3fc0cd4c7af
+
+	/// Average star rating of the reviews.
+	measure 'Average Rating' = DIVIDE ( SUMX ( Fact_ReviewCount, Fact_ReviewCount[Rating] * Fact_ReviewCount[Reviews] ), [Reviews] )
+		formatString: 0.00
+		displayFolder: 01 Reviews
+		lineageTag: 3a3c488d-d3a7-5db0-9fd0-5d76c33b7d83
+
+	/// Share of reviews with one star.
+	measure 'One-Star Share' = DIVIDE ( CALCULATE ( [Reviews], Dim_Rating[Rating] = 1 ), [Reviews] )
+		formatString: 0.0%
+		displayFolder: 01 Reviews
+		lineageTag: 9f201e25-b2b9-52f0-9f27-4c9513bb8239
+
+	/// Share of reviews with one or two stars.
+	measure 'Negative Share' = DIVIDE ( CALCULATE ( [Reviews], Dim_Rating[Sentiment] = "Negative" ), [Reviews] )
+		formatString: 0.0%
+		displayFolder: 01 Reviews
+		lineageTag: e1f54b75-4ac9-56ef-b7d0-10e4ace2d32a
+
+	/// Share of reviews with four or five stars.
+	measure 'Positive Share' = DIVIDE ( CALCULATE ( [Reviews], Dim_Rating[Sentiment] = "Positive" ), [Reviews] )
+		formatString: 0.0%
+		displayFolder: 01 Reviews
+		lineageTag: 3ce0fef2-38db-51b0-961c-a8800d5731fa
+
+	/// Apps with reviews.
+	measure 'Apps Covered' = CALCULATE ( DISTINCTCOUNT ( Fact_ReviewCount[App] ), REMOVEFILTERS () )
+		formatString: #,0
+		displayFolder: 01 Reviews
+		lineageTag: 0e9665dd-8f0a-56f7-b6d5-670d011d55cc
+
+	/// Months of reviews.
+	measure 'Months Covered' = CALCULATE ( DISTINCTCOUNT ( Fact_ReviewCount[Month] ), REMOVEFILTERS () )
+		formatString: #,0
+		displayFolder: 01 Reviews
+		lineageTag: b1245167-6654-533c-9911-ee98d86823a7
+
+	/// All reviews collected.
+	measure 'Total Reviews' = CALCULATE ( [Reviews], REMOVEFILTERS () )
+		formatString: #,0
+		displayFolder: 01 Reviews
+		lineageTag: 71e7935c-f618-5177-82b3-70957b5e644d
+
+	/// Words across all reviews.
+	measure 'Total Words' = CALCULATE ( SUM ( Fact_ReviewCount[Words] ), REMOVEFILTERS () )
+		formatString: #,0
+		displayFolder: 01 Reviews
+		lineageTag: cf8f1e48-3924-55f5-8f08-c81bede16d68
+
+	/// English reviews that mention the topic.
+	measure 'Topic Reviews' = SUM ( Fact_TopicCount[Reviews] )
+		formatString: #,0
+		displayFolder: 02 Topics
+		lineageTag: 9f0b9093-0fb0-5083-b5e4-32f385e9a531
+
+	/// Share of English reviews that mention the topic. Topics overlap.
+	measure 'Topic Share' = DIVIDE ( [Topic Reviews], [English Reviews] )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: e1dc69a5-f2fc-5ecf-9cfa-5332d41d1f6f
+
+	/// Topic share among one- and two-star reviews.
+	measure 'Topic Share Negative' = CALCULATE ( [Topic Share], Dim_Rating[Sentiment] = "Negative" )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: 507f3fff-e0f9-5b13-a600-0f5463f171e0
+
+	/// Topic share among four- and five-star reviews.
+	measure 'Topic Share Positive' = CALCULATE ( [Topic Share], Dim_Rating[Sentiment] = "Positive" )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: c8ae4799-a16d-5974-b658-8758677880d8
+
+	/// How much more often a topic appears in negative reviews than in positive ones.
+	measure 'Negative to Positive Ratio' = DIVIDE ( [Topic Share Negative], [Topic Share Positive] )
+		formatString: 0.0"x"
+		displayFolder: 02 Topics
+		lineageTag: 6ede9a24-86c0-5798-915f-f60f8ae3955a
+
+	/// Share of English reviews mentioning at least one paying topic: paywall, price, subscription, ads or trust.
+	measure 'Paying Share' = DIVIDE ( CALCULATE ( SUM ( Fact_ReviewCount[Paying Mentions] ), Fact_ReviewCount[Language Group] = "English" ), [English Reviews] )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: a99708ed-69fb-5817-8a86-473784070ca9
+
+	/// Share of English reviews mentioning the stories or shows.
+	measure 'Story Share' = DIVIDE ( CALCULATE ( SUM ( Fact_ReviewCount[Story Mentions] ), Fact_ReviewCount[Language Group] = "English" ), [English Reviews] )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: 42942321-d47a-5714-9abe-2708bc0691ef
+
+	/// Paying share among one- and two-star reviews.
+	measure 'Paying Share Negative' = CALCULATE ( [Paying Share], Dim_Rating[Sentiment] = "Negative" )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: 981852b2-af9a-5125-a1f9-3e02cd6860d6
+
+	/// Paying share among four- and five-star reviews.
+	measure 'Paying Share Positive' = CALCULATE ( [Paying Share], Dim_Rating[Sentiment] = "Positive" )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: 2dd6a8e5-e58e-5679-9c0d-2bfb277f3858
+
+	/// Story share among four- and five-star reviews.
+	measure 'Story Share Positive' = CALCULATE ( [Story Share], Dim_Rating[Sentiment] = "Positive" )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: a43bdd4f-73ff-54f0-b535-533f6d911e89
+
+	/// Story share among one- and two-star reviews.
+	measure 'Story Share Negative' = CALCULATE ( [Story Share], Dim_Rating[Sentiment] = "Negative" )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: 0bfd5c5e-8b60-588d-8246-67b06864133f
+
+	/// Topic mentioned most in one- and two-star reviews.
+	measure 'Top Negative Topic' = VAR T = TOPN ( 1, FILTER ( ALL ( Dim_Topic[Topic] ), NOT ISBLANK ( [Topic Share Negative] ) ), [Topic Share Negative], DESC ) RETURN MAXX ( T, Dim_Topic[Topic] )
+		displayFolder: 02 Topics
+		lineageTag: 97b0d233-174b-52bb-931d-05ab2f8ca109
+
+	/// Share of negative reviews mentioning the top topic.
+	measure 'Top Negative Topic Share' = MAXX ( ALL ( Dim_Topic[Topic] ), [Topic Share Negative] )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: 4c26cb45-7843-5165-a35b-d817299bdb6c
+
+	/// Topic mentioned most in four- and five-star reviews.
+	measure 'Top Positive Topic' = VAR T = TOPN ( 1, FILTER ( ALL ( Dim_Topic[Topic] ), NOT ISBLANK ( [Topic Share Positive] ) ), [Topic Share Positive], DESC ) RETURN MAXX ( T, Dim_Topic[Topic] )
+		displayFolder: 02 Topics
+		lineageTag: 5d39b08b-883f-5e68-ab4b-42c48f1981c1
+
+	/// Share of reviews flagged by the rules that a person agreed with, on held-out reviews.
+	measure 'Topic Precision' = MAX ( Dim_Topic[Precision] )
+		formatString: 0%
+		displayFolder: 02 Topics
+		lineageTag: 7478dd0f-199c-505c-a8b9-d75107d72ccd
+
+	/// Share of reviews a person flagged that the rules also caught, on held-out reviews.
+	measure 'Topic Recall' = MAX ( Dim_Topic[Recall] )
+		formatString: 0%
+		displayFolder: 02 Topics
+		lineageTag: 845621d2-c2bf-5d81-a6e8-195cfbefaf58
+
+	/// Average rating of reviews with four words or more.
+	measure 'Written Review Rating' = CALCULATE ( [Average Rating], Fact_ReviewCount[Length] = "Written (4+ words)" )
+		formatString: 0.00
+		displayFolder: 01 Reviews
+		lineageTag: ec9561cc-96ff-56a4-95d2-d03a697c61ff
+
+	/// Share of reviews that are five stars with three words or fewer.
+	measure 'Short Five-Star Share' = DIVIDE ( CALCULATE ( [Reviews], Fact_ReviewCount[Length] = "Very short (1-3 words)", Dim_Rating[Rating] = 5 ), [Reviews] )
+		formatString: 0%
+		displayFolder: 01 Reviews
+		lineageTag: 06543ee0-abff-5d6c-90c9-6388a4f7e25f
+
+	/// How much very short reviews lift the average rating.
+	measure 'Rating Gap' = [Average Rating] - [Written Review Rating]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 01 Reviews
+		lineageTag: 2a786fe1-eb7d-571c-845f-1d5980628a53
+
+	/// Average of each app's average rating, so apps with more reviews do not dominate.
+	measure 'App-Balanced Rating' = AVERAGEX ( FILTER ( VALUES ( Dim_App[App] ), [Reviews] >= 50 ), [Average Rating] )
+		formatString: 0.00
+		displayFolder: 01 Reviews
+		lineageTag: ef066bc9-93a2-56b0-8e60-838a759ea92f
+
+	/// Apps rated lower in September to November 2026 than in December 2025 to February 2026.
+	measure 'Apps Rated Lower' = COUNTROWS ( FILTER ( VALUES ( Dim_App[App] ), [Rating End] < [Rating Start] ) )
+		formatString: #,0
+		displayFolder: 05 Trends
+		lineageTag: 9fcd371a-1ef6-5a41-ac83-881e5322169b
+
+	/// Red when an app's rating fell, green when it rose.
+	measure 'Change Color' = IF ( [Rating Change] < 0, "#C2453D", "#2E7D4F" )
+		displayFolder: 05 Trends
+		lineageTag: 2b3cd264-c882-581e-b957-8af09b12dcb1
+
+	/// Change in average rating from December 2025 to February 2026 to September to November 2026.
+	measure 'Rating Change' = [Rating End] - [Rating Start]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 05 Trends
+		lineageTag: aaeb3269-b789-5c5c-8a72-2934726c1a15
+
+	/// Share of reviews at each star rating.
+	measure 'Review Share' = DIVIDE ( [Reviews], CALCULATE ( [Reviews], REMOVEFILTERS ( Dim_Rating ) ) )
+		formatString: 0%
+		displayFolder: 01 Reviews
+		lineageTag: 8657076a-1582-5962-b97b-2602d665852f
+
+	/// Share of English reviews mentioning ads.
+	measure 'Ads Share' = CALCULATE ( [Topic Share], Dim_Topic[Topic] = "Ads" )
+		formatString: 0%
+		displayFolder: 02 Topics
+		lineageTag: 337df5eb-62bc-5c69-9a59-41f0917d41f8
+
+	/// Share of English reviews mentioning the paywall, coins or unlocking.
+	measure 'Paywall Share' = CALCULATE ( [Topic Share], Dim_Topic[Topic] = "Paywall & Coins" )
+		formatString: 0%
+		displayFolder: 02 Topics
+		lineageTag: 1fe52937-0c38-5644-bb59-13af2ef96b59
+
+	/// Share of English reviews mentioning subscriptions, charges, cancelling or refunds.
+	measure 'Subscription Share' = CALCULATE ( [Topic Share], Dim_Topic[Topic] = "Subscription & Billing" )
+		formatString: 0%
+		displayFolder: 02 Topics
+		lineageTag: 688a3fc7-17e2-54bb-ac95-3782ef74186d
+
+	/// Share of English reviews saying they feel misled or scammed.
+	measure 'Trust Share' = CALCULATE ( [Topic Share], Dim_Topic[Topic] = "Trust & Scam" )
+		formatString: 0%
+		displayFolder: 02 Topics
+		lineageTag: f024aa8f-2871-559f-89a3-741772ba0c94
+
+	/// Share of one- and two-star reviews saying they feel misled or scammed.
+	measure 'Trust Share Negative' = CALCULATE ( [Trust Share], Dim_Rating[Sentiment] = "Negative" )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: 8fd8689f-49b7-570a-ad9b-1b7a213de1ff
+
+	/// Share of one- and two-star reviews about subscriptions and billing.
+	measure 'Subscription Share Negative' = CALCULATE ( [Subscription Share], Dim_Rating[Sentiment] = "Negative" )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: fd7d414e-3fd0-517c-983b-83fb654516ca
+
+	/// Share of one- and two-star reviews about price or value.
+	measure 'Price Complaint Share' = CALCULATE ( [Topic Share], Dim_Topic[Topic] = "Price & Value", Dim_Rating[Sentiment] = "Negative" )
+		formatString: 0%
+		displayFolder: 02 Topics
+		lineageTag: c58d14ba-57ec-509f-8f8e-b2b65e0c9b11
+
+	/// App with the highest rating from written reviews (four words or more), among apps with at least 500 reviews.
+	measure 'Best Rated App' = VAR T = TOPN ( 1, FILTER ( ALL ( Dim_App[App] ), [Reviews] >= 500 ), [Written Review Rating], DESC ) RETURN MAXX ( T, Dim_App[App] )
+		displayFolder: 06 Apps
+		lineageTag: e1cc096f-e385-5824-a435-5a3f66da88e5
+
+	/// Highest rating from written reviews among apps.
+	measure 'Best App Rating' = MAXX ( FILTER ( ALL ( Dim_App[App] ), [Reviews] >= 500 ), [Written Review Rating] )
+		formatString: 0.00
+		displayFolder: 06 Apps
+		lineageTag: f2ccaff2-2d21-5e6b-a881-17396244ac0a
+
+	/// App whose reviews mention paying most often.
+	measure 'Most Complained App' = VAR T = TOPN ( 1, FILTER ( ALL ( Dim_App[App] ), [Reviews] >= 500 ), [Paying Share], DESC ) RETURN MAXX ( T, Dim_App[App] )
+		displayFolder: 06 Apps
+		lineageTag: 0973fe63-66ff-5a45-800f-70452839ae85
+
+	/// Share of that app's English reviews mentioning paying.
+	measure 'Most Complained Share' = MAXX ( FILTER ( ALL ( Dim_App[App] ), [Reviews] >= 500 ), [Paying Share] )
+		formatString: 0%
+		displayFolder: 06 Apps
+		lineageTag: 26d0ba2f-00c7-5dfd-b45d-73343e68e582
+
+	/// FreeReels reviews mentioning ads.
+	measure 'Free App Ads Share' = CALCULATE ( [Ads Share], Dim_App[Model] = "Free with ads" )
+		formatString: 0%
+		displayFolder: 06 Apps
+		lineageTag: 39a91ede-2025-5760-9362-58f54435c1f5
+
+	/// Reviews of the nine coin-and-VIP apps mentioning ads.
+	measure 'Paid Apps Ads Share' = CALCULATE ( [Ads Share], Dim_App[Model] = "Coins and VIP" )
+		formatString: 0%
+		displayFolder: 06 Apps
+		lineageTag: 8c0d5f48-4937-5b27-9bef-d667a4f6ad6c
+
+	/// FreeReels reviews mentioning any paying topic.
+	measure 'Free App Paying Share' = CALCULATE ( [Paying Share], Dim_App[Model] = "Free with ads" )
+		formatString: 0%
+		displayFolder: 06 Apps
+		lineageTag: d388f770-1ee8-5098-acec-2e9a6add5964
+
+	/// Reviews of the nine coin-and-VIP apps mentioning any paying topic.
+	measure 'Paid Apps Paying Share' = CALCULATE ( [Paying Share], Dim_App[Model] = "Coins and VIP" )
+		formatString: 0%
+		displayFolder: 06 Apps
+		lineageTag: fadbbeaa-3d6b-5d0c-984a-935662732713
+
+	/// App Store countries with reviews.
+	measure 'Countries Covered' = CALCULATE ( DISTINCTCOUNT ( Fact_ReviewCount[Country Code] ), REMOVEFILTERS (), Fact_ReviewCount[Store] = "App Store" )
+		formatString: #,0
+		displayFolder: 07 Countries
+		lineageTag: 407c5cf4-9400-5252-ab28-a4bb19055ba3
+
+	/// App Store country with the lowest average rating.
+	measure 'Lowest Rated Country' = VAR T = TOPN ( 1, FILTER ( ALL ( Dim_Country[Country], Dim_Country[Country Code] ), Dim_Country[Country Code] <> "global" && [Reviews] >= 100 ), [Average Rating], ASC ) RETURN MAXX ( T, Dim_Country[Country] )
+		displayFolder: 07 Countries
+		lineageTag: ac7b80cb-a80a-5c84-b3c3-a6729a272109
+
+	/// Lowest average rating among App Store countries.
+	measure 'Lowest Country Rating' = MINX ( FILTER ( ALL ( Dim_Country[Country], Dim_Country[Country Code] ), Dim_Country[Country Code] <> "global" && [Reviews] >= 100 ), [Average Rating] )
+		formatString: 0.00
+		displayFolder: 07 Countries
+		lineageTag: bbd7e197-14c6-5d74-82d8-893ae265f755
+
+	/// App Store country with the highest average rating.
+	measure 'Highest Rated Country' = VAR T = TOPN ( 1, FILTER ( ALL ( Dim_Country[Country], Dim_Country[Country Code] ), Dim_Country[Country Code] <> "global" && [Reviews] >= 100 ), [Average Rating], DESC ) RETURN MAXX ( T, Dim_Country[Country] )
+		displayFolder: 07 Countries
+		lineageTag: ad085563-3638-5219-8cc1-b705342e3f9d
+
+	/// Highest average rating among App Store countries.
+	measure 'Highest Country Rating' = MAXX ( FILTER ( ALL ( Dim_Country[Country], Dim_Country[Country Code] ), Dim_Country[Country Code] <> "global" && [Reviews] >= 100 ), [Average Rating] )
+		formatString: 0.00
+		displayFolder: 07 Countries
+		lineageTag: d0184f92-f3e7-5ffe-8d45-288c1941acc1
+
+	/// Series analysed.
+	measure Series = DISTINCTCOUNT ( Fact_Series[Series ID] )
+		formatString: #,0
+		displayFolder: 03 Series
+		lineageTag: 6a4e161f-fa1e-5777-a814-6dd057ef2bda
+
+	/// Median number of episodes per series.
+	measure 'Median Episodes' = MEDIAN ( Fact_Series[Episodes] )
+		formatString: #,0
+		displayFolder: 03 Series
+		lineageTag: c1920810-431e-5f82-a5fa-c3ba4738ba03
+
+	/// Median number of free episodes before the paywall.
+	measure 'Median Free Episodes' = MEDIAN ( Fact_Series[Free Episodes] )
+		formatString: #,0
+		displayFolder: 03 Series
+		lineageTag: 88356819-26d5-58cd-818a-b4b8bf6a573e
+
+	/// Median number of episodes behind the paywall.
+	measure 'Median Locked Episodes' = MEDIAN ( Fact_Series[Locked Episodes] )
+		formatString: #,0
+		displayFolder: 03 Series
+		lineageTag: 632c4423-9ff4-5e2d-9e6c-ab022efac17f
+
+	/// Median share of a series that is free.
+	measure 'Median Free Share' = MEDIAN ( Fact_Series[Free Share] )
+		formatString: 0%
+		displayFolder: 03 Series
+		lineageTag: f9709108-3af3-56db-9232-7fa1a884ac07
+
+	/// Median share of a series behind the paywall.
+	measure 'Locked Share' = 1 - [Median Free Share]
+		formatString: 0%
+		displayFolder: 03 Series
+		lineageTag: 118dd85d-5186-5750-8911-16d95fdffbfd
+
+	/// Median views per series.
+	measure 'Median Views' = MEDIAN ( Fact_Series[Views] )
+		formatString: #,0,"K"
+		displayFolder: 03 Series
+		lineageTag: ef997065-5571-5d37-9836-02ca7b5c3c34
+
+	/// Approximate free viewing time: median first-episode length times median free episodes. ReelShort only.
+	measure 'Free Minutes' = DIVIDE ( MEDIAN ( Fact_Series[Episode 1 Seconds] ) * [Median Free Episodes], 60 )
+		formatString: 0" min"
+		displayFolder: 03 Series
+		lineageTag: b43feeda-468e-569b-80dd-9c19a9bb2917
+
+	/// Median listed in-app purchase price, USD.
+	measure 'Median In-App Price' = MEDIAN ( Fact_InAppPrice[Price USD] )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: 06c28a78-9d33-54e2-8adc-353a8acc1c25
+
+	/// Price of the first purchase in each app's App Store list, median across apps.
+	measure 'Top Purchase Price' = CALCULATE ( MEDIAN ( Fact_InAppPrice[Price USD] ), Fact_InAppPrice[Rank] = 1 )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: d4f8d46c-edd2-5e76-833f-f8bc6686bb6e
+
+	/// Median subscription or VIP price listed on the App Store, USD.
+	measure 'Subscription Price' = CALCULATE ( MEDIAN ( Fact_InAppPrice[Price USD] ), Fact_InAppPrice[Plan Type] = "Subscription or VIP" )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: 0d178a9e-23ee-5b22-9691-55f25dc75c66
+
+	/// Median weekly VIP or membership price listed on the App Store, USD.
+	measure 'Weekly VIP Price' = CALCULATE ( MEDIAN ( Fact_InAppPrice[Price USD] ), Fact_InAppPrice[Period] = "Weekly" )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: 687049e3-87e7-5e23-bb9c-b78bc38593aa
+
+	/// Weekly VIP price over an average month.
+	measure 'Weekly VIP per Month' = [Weekly VIP Price] * 52 / 12
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: 3a30c14a-2bae-5c67-a0f6-6f64ccdf727a
+
+	/// Netflix Standard monthly plan, USD.
+	measure 'Netflix Standard' = CALCULATE ( AVERAGE ( Fact_NetflixPrice[Price USD] ), Fact_NetflixPrice[Plan] = "Standard" )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: cdd5b95d-b135-5ca8-b69e-bd4969dcdae7
+
+	/// Cheapest Netflix plan, USD.
+	measure 'Netflix Cheapest' = MIN ( Fact_NetflixPrice[Price USD] )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: a4471e83-d68d-5b84-ad0d-3e38c3a15d4f
+
+	/// Gross national income per person divided by 365. World Bank, 2025.
+	measure 'Daily Income' = AVERAGE ( Dim_Country[Daily Income USD] )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: cab15cd6-178e-56c5-b0bf-1740d0349885
+
+	/// The top-listed purchase as a share of one day of average income.
+	measure 'Top Purchase in Days of Income' = DIVIDE ( [Top Purchase Price], [Daily Income] )
+		formatString: 0%
+		displayFolder: 04 Prices
+		lineageTag: 5ace6651-f084-5c1d-b55b-3f5394df1dc3
+
+	/// Price of the first purchase in the app's US App Store list.
+	measure 'US Top Purchase Price' = CALCULATE ( [Top Purchase Price], REMOVEFILTERS ( Dim_Country ), Dim_Country[Country Code] = "us" )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: e998b159-88a7-59ea-be46-a480d2e838f2
+
+	/// Netflix Standard in the United States, per month.
+	measure 'US Netflix Standard' = CALCULATE ( [Netflix Standard], REMOVEFILTERS ( Dim_Country ), Dim_Country[Country Code] = "us" )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: 8575c958-eb44-552e-a1c0-23f39d77340d
+
+	/// The top-listed purchase as a share of a day's average income in India.
+	measure 'Top Purchase India Days' = CALCULATE ( [Top Purchase in Days of Income], REMOVEFILTERS ( Dim_Country ), Dim_Country[Country Code] = "in" )
+		formatString: 0%
+		displayFolder: 04 Prices
+		lineageTag: a2779dfe-6abb-5ce9-8467-1d386e4bb230
+
+	/// The top-listed purchase as a share of a day's average income in the United States.
+	measure 'Top Purchase US Days' = CALCULATE ( [Top Purchase in Days of Income], REMOVEFILTERS ( Dim_Country ), Dim_Country[Country Code] = "us" )
+		formatString: 0%
+		displayFolder: 04 Prices
+		lineageTag: 30fd5cc4-7c2b-57cf-852b-d7f684b81c2b
+
+	/// Median weekly VIP or membership price on the US App Store.
+	measure 'US Weekly VIP Price' = CALCULATE ( [Weekly VIP Price], REMOVEFILTERS ( Dim_Country ), Dim_Country[Country Code] = "us" )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: 001c3255-a10e-540b-a6d5-18faa6bbafaa
+
+	/// US weekly VIP price over an average month.
+	measure 'US Weekly VIP per Month' = [US Weekly VIP Price] * 52 / 12
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: 2173ac61-9e0b-57ad-87c9-ade9a9d9e054
+
+	/// A month of weekly VIP compared with a month of US Netflix Standard.
+	measure 'Weekly VIP vs Netflix' = DIVIDE ( [US Weekly VIP per Month], [US Netflix Standard] )
+		formatString: 0.0"x"
+		displayFolder: 04 Prices
+		lineageTag: b088adf8-3d2d-5e8e-a88d-2887aba8947d
+
+	/// Price of one locked episode when coins are bought in the smallest pack, from the app's website.
+	measure 'USD per Episode' = AVERAGE ( Fact_PriceCheck[USD per Episode] )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: 25af9df0-ef25-529e-ba9b-29c0a1c48615
+
+	/// Cost of unlocking every locked episode of a typical series with coins from the smallest pack.
+	measure 'Cost to Finish a Series' = SUMX ( Fact_PriceCheck, Fact_PriceCheck[USD per Episode] * Fact_PriceCheck[Locked Episodes] )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: 14cb4cfb-0e1a-5c3e-abcb-84f13818a82d
+
+	/// Cost to finish one series compared with a month of US Netflix Standard.
+	measure 'Cost to Finish vs Netflix' = DIVIDE ( [Cost to Finish a Series], CALCULATE ( [Netflix Standard], REMOVEFILTERS ( Dim_Country ), Dim_Country[Country Code] = "us" ) )
+		formatString: 0.0"x"
+		displayFolder: 04 Prices
+		lineageTag: 08ac39f0-5254-50c9-8986-0c1e6b859b17
+
+	/// Of one- and two-star reviews that mention the story, the share that also mention paying.
+	measure 'Unhappy Story Reviews Mentioning Paying' = DIVIDE ( CALCULATE ( SUM ( Fact_ReviewCount[Story and Paying Mentions] ), Fact_ReviewCount[Language Group] = "English", Dim_Rating[Sentiment] = "Negative" ), CALCULATE ( SUM ( Fact_ReviewCount[Story Mentions] ), Fact_ReviewCount[Language Group] = "English", Dim_Rating[Sentiment] = "Negative" ) )
+		formatString: 0.0%
+		displayFolder: 02 Topics
+		lineageTag: 325daed9-6d50-5dcb-b12f-a2a01278fdb1
+
+	/// App-balanced rating, September to November 2026.
+	measure 'Balanced Rating End' = CALCULATE ( [App-Balanced Rating], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202609, 202610, 202611 } )
+		formatString: 0.00
+		displayFolder: 05 Trends
+		lineageTag: d3cdb604-7efb-5684-b15d-ef71ba3eae8f
+
+	/// App-balanced rating, December 2025 to February 2026.
+	measure 'Balanced Rating Start' = CALCULATE ( [App-Balanced Rating], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202512, 202601, 202602 } )
+		formatString: 0.00
+		displayFolder: 05 Trends
+		lineageTag: df1d1b24-9b62-5c85-8579-f851317b5a5b
+
+	/// Apps with reviews in both periods.
+	measure 'Apps With Both Periods' = COUNTROWS ( FILTER ( VALUES ( Dim_App[App] ), NOT ISBLANK ( [Rating End] ) && NOT ISBLANK ( [Rating Start] ) ) )
+		formatString: #,0
+		displayFolder: 05 Trends
+		lineageTag: b2f0de07-f8b2-5673-b62c-d9c0a4ae77ac
+
+	/// Reviews, September to November 2026.
+	measure 'Reviews End' = CALCULATE ( [Reviews], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202609, 202610, 202611 } )
+		formatString: #,0
+		displayFolder: 05 Trends
+		lineageTag: 772da0ae-203e-5ca6-9bf6-c23b462d3f5c
+
+	/// Reviews, December 2025 to February 2026.
+	measure 'Reviews Start' = CALCULATE ( [Reviews], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202512, 202601, 202602 } )
+		formatString: #,0
+		displayFolder: 05 Trends
+		lineageTag: 0fd41f6b-e2ff-5640-871c-289f4eb94c28
+
+	/// Change in reviews from the first three months to the last three.
+	measure 'Review Growth' = DIVIDE ( [Reviews End], [Reviews Start] ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: 05 Trends
+		lineageTag: 66c2f75c-fa42-591e-ac6d-f84fdf140872
+
+	/// Average rating, September to November 2026.
+	measure 'Rating End' = CALCULATE ( [Average Rating], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202609, 202610, 202611 } )
+		formatString: 0.00
+		displayFolder: 05 Trends
+		lineageTag: 44ad0ea7-a6bf-5343-ba9e-a02bd0c016d2
+
+	/// Average rating, December 2025 to February 2026.
+	measure 'Rating Start' = CALCULATE ( [Average Rating], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202512, 202601, 202602 } )
+		formatString: 0.00
+		displayFolder: 05 Trends
+		lineageTag: 6b374c35-2d84-5567-bba9-0aa2c7c0abb6
+
+	/// What the average rating for September to November 2026 would be if each app still had its December to February share of reviews.
+	measure 'Rating End at Start Mix' = SUMX ( VALUES ( Dim_App[App] ), [Rating End] * DIVIDE ( [Reviews Start], CALCULATE ( [Reviews Start], ALL ( Dim_App ) ) ) )
+		formatString: 0.00
+		displayFolder: 05 Trends
+		lineageTag: b49686d5-21ca-5d23-9947-ba5f40750435
+
+	/// Each app's share of reviews, December 2025 to February 2026.
+	measure 'Review Share Start' = DIVIDE ( [Reviews Start], CALCULATE ( [Reviews Start], ALL ( Dim_App ) ) )
+		formatString: 0%
+		displayFolder: 05 Trends
+		lineageTag: b5fc5519-16eb-5652-a784-f04e9c0928af
+
+	/// Each app's share of reviews, September to November 2026.
+	measure 'Review Share End' = DIVIDE ( [Reviews End], CALCULATE ( [Reviews End], ALL ( Dim_App ) ) )
+		formatString: 0%
+		displayFolder: 05 Trends
+		lineageTag: 987dd66f-707c-50a2-b115-29ae234275c5
+
+	/// Share of English reviews mentioning paying, September to November 2026.
+	measure 'Paying Share End' = CALCULATE ( [Paying Share], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202609, 202610, 202611 } )
+		formatString: 0%
+		displayFolder: 05 Trends
+		lineageTag: f3b6ff07-3926-5c88-bd44-9b3247be4244
+
+	/// Share of English reviews mentioning paying, December 2025 to February 2026.
+	measure 'Paying Share Start' = CALCULATE ( [Paying Share], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202512, 202601, 202602 } )
+		formatString: 0%
+		displayFolder: 05 Trends
+		lineageTag: 7d238e98-27a9-5be8-ba20-bae96d358b4d
+
+	/// Share of English reviews mentioning the story, September to November 2026.
+	measure 'Story Share End' = CALCULATE ( [Story Share], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202609, 202610, 202611 } )
+		formatString: 0%
+		displayFolder: 05 Trends
+		lineageTag: 38848a4f-7ef9-548e-8d33-5624569eb545
+
+	/// Share of English reviews mentioning the story, December 2025 to February 2026.
+	measure 'Story Share Start' = CALCULATE ( [Story Share], REMOVEFILTERS ( 'Date' ), 'Date'[Year Month Key] IN { 202512, 202601, 202602 } )
+		formatString: 0%
+		displayFolder: 05 Trends
+		lineageTag: bcd36be4-1c0f-5242-9ba0-7846d0045bcf
+
+	/// Price of one locked episode when coins are bought in the best-value pack, bonus coins included.
+	measure 'USD per Episode Best Pack' = AVERAGE ( Fact_PriceCheck[USD per Episode Best Pack] )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: c293e56f-c606-5ac5-93f6-bf61b0751665
+
+	/// Cost of unlocking every locked episode of a typical series with coins from the best-value pack.
+	measure 'Cost to Finish Best Pack' = SUMX ( Fact_PriceCheck, Fact_PriceCheck[USD per Episode Best Pack] * Fact_PriceCheck[Locked Episodes] )
+		formatString: \$#,0.00
+		displayFolder: 04 Prices
+		lineageTag: d399e45a-784a-5df7-ba7e-bfcece7d1011
+
+	/// One- and two-star reviews that mention paying, as a share of all English reviews of the app.
+	measure 'Paying Complaint Share' = DIVIDE ( CALCULATE ( SUM ( Fact_ReviewCount[Paying Mentions] ), Fact_ReviewCount[Language Group] = "English", Dim_Rating[Sentiment] = "Negative" ), [English Reviews] )
+		formatString: 0%
+		displayFolder: 04 Prices
+		lineageTag: 949f978a-1d1e-5729-9da7-c3a7fe564797
+
+	/// Paying complaint share, shown only for apps whose cost to finish a series was checked.
+	measure 'Paying Complaint Share Priced' = IF ( ISBLANK ( [Cost to Finish a Series] ), BLANK (), [Paying Complaint Share] )
+		formatString: 0%
+		displayFolder: 04 Prices
+		lineageTag: aaa7feb5-8c83-5298-8f78-cab6b394dc70
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 7304aa2d-904f-5f22-bf8d-1ad3727e9263
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = User
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", BLANK () )
+

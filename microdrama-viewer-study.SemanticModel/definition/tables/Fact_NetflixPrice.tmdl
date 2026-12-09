@@ -1,0 +1,51 @@
+/// Netflix monthly plan prices from the Netflix Help Center. Collected 2 Dec 2026.
+table Fact_NetflixPrice
+	lineageTag: 1acb2dc3-56dd-5ef1-a3b1-eeae46b77f21
+
+	column 'Country Code'
+		dataType: string
+		isHidden
+		lineageTag: 258725a6-0821-59f5-88a2-24c48d432666
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		annotation SummarizationSetBy = User
+
+	column Plan
+		dataType: string
+		lineageTag: 2b0701cd-5fd7-552a-be16-2c394fe9780b
+		summarizeBy: none
+		sourceColumn: Plan
+
+		annotation SummarizationSetBy = User
+
+	column 'Price Local'
+		dataType: double
+		isHidden
+		lineageTag: 7e405048-a0e7-5d28-b80b-619b085edfc9
+		summarizeBy: none
+		sourceColumn: Price Local
+
+		annotation SummarizationSetBy = User
+
+	column 'Price USD'
+		dataType: double
+		isHidden
+		lineageTag: dacab488-bc76-506a-8e37-45a07d8e1a18
+		summarizeBy: none
+		sourceColumn: Price USD
+
+		annotation SummarizationSetBy = User
+
+	partition Fact_NetflixPrice = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_NetflixPrice.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Country Code", type text}, {"Plan", type text}, {"Price Local", type number}, {"Price USD", type number}}, "en-US")
+				in
+				    Typed
+
+		annotation PBI_ResultType = Table
+

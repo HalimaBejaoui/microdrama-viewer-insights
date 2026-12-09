@@ -1,0 +1,94 @@
+/// In-app purchase prices listed on each App Store page, in the order Apple lists them, by country. Collected 2 Dec 2026.
+table Fact_InAppPrice
+	lineageTag: 3d2fe692-91bf-5253-880d-e9f1ddd70cbb
+
+	column App
+		dataType: string
+		isHidden
+		lineageTag: d4116d2b-6da6-5779-9054-d4fc53ec511f
+		summarizeBy: none
+		sourceColumn: App
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Code'
+		dataType: string
+		isHidden
+		lineageTag: 6f41539c-5123-5e1a-8f2b-08ca26c9df4b
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		annotation SummarizationSetBy = User
+
+	column Rank
+		dataType: int64
+		isHidden
+		lineageTag: 50782502-d8e4-529b-93bc-b4844a2b26fc
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = User
+
+	column 'Purchase Type'
+		dataType: string
+		lineageTag: 1c2f51eb-1930-51ab-b9ea-4b503832a958
+		summarizeBy: none
+		sourceColumn: Purchase Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Plan Type'
+		dataType: string
+		lineageTag: c2a0791a-349a-5078-a437-f9050a63f3ad
+		summarizeBy: none
+		sourceColumn: Plan Type
+
+		annotation SummarizationSetBy = User
+
+	column Period
+		dataType: string
+		lineageTag: 9ff3d73e-4457-5282-8c50-356f36ddb977
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = User
+
+	column Coins
+		dataType: double
+		isHidden
+		lineageTag: 604fc4aa-714d-5034-b193-20eec02ef43b
+		summarizeBy: none
+		sourceColumn: Coins
+
+		annotation SummarizationSetBy = User
+
+	column 'Price Local'
+		dataType: double
+		isHidden
+		lineageTag: 9e922b7d-02fe-5630-b446-c7a5365ea4a9
+		summarizeBy: none
+		sourceColumn: Price Local
+
+		annotation SummarizationSetBy = User
+
+	column 'Price USD'
+		dataType: double
+		isHidden
+		lineageTag: c29425f7-8900-5664-b252-845758461c9d
+		summarizeBy: none
+		sourceColumn: Price USD
+
+		annotation SummarizationSetBy = User
+
+	partition Fact_InAppPrice = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_InAppPrice.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"App", type text}, {"Country Code", type text}, {"Rank", Int64.Type}, {"Purchase Type", type text}, {"Plan Type", type text}, {"Period", type text}, {"Coins", type number}, {"Price Local", type number}, {"Price USD", type number}}, "en-US")
+				in
+				    Typed
+
+		annotation PBI_ResultType = Table
+

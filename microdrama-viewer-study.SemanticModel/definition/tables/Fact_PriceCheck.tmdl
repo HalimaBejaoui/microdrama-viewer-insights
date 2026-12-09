@@ -1,0 +1,124 @@
+/// Coin price of one locked episode and the coin packs, read from the official website paywalls (ReelShort, DramaBox, NetShort, 3 Dec 2026) or the Android app paywall (GoodShort and ShortMax, 8 Dec 2026).
+table Fact_PriceCheck
+	lineageTag: 1cfa832d-a33d-55f6-9f24-e4048ab2c42f
+
+	column App
+		dataType: string
+		isHidden
+		lineageTag: 08e94785-8bbe-509a-a828-71d400025ed4
+		summarizeBy: none
+		sourceColumn: App
+
+		annotation SummarizationSetBy = User
+
+	column 'Coins per Episode'
+		dataType: double
+		isHidden
+		lineageTag: 09ce6dd0-4783-5c58-80fc-8edb4bad4520
+		summarizeBy: none
+		sourceColumn: Coins per Episode
+
+		annotation SummarizationSetBy = User
+
+	column 'Pack Price USD'
+		dataType: double
+		isHidden
+		lineageTag: 08edc4a4-4fcb-5472-8e87-6f79ab967b33
+		summarizeBy: none
+		sourceColumn: Pack Price USD
+
+		annotation SummarizationSetBy = User
+
+	column 'Pack Coins'
+		dataType: double
+		isHidden
+		lineageTag: 168a139a-e856-5b6f-815d-adbbf43af13a
+		summarizeBy: none
+		sourceColumn: Pack Coins
+
+		annotation SummarizationSetBy = User
+
+	column 'Weekly VIP USD'
+		dataType: double
+		isHidden
+		lineageTag: 8d967b81-8c02-52d6-9db7-a14ff467ddce
+		summarizeBy: none
+		sourceColumn: Weekly VIP USD
+
+		annotation SummarizationSetBy = User
+
+	column 'Checked On'
+		dataType: string
+		isHidden
+		lineageTag: e53e9408-b51b-5292-ba9e-340cd40b3e6e
+		summarizeBy: none
+		sourceColumn: Checked On
+
+		annotation SummarizationSetBy = User
+
+	column 'USD per Episode'
+		dataType: double
+		isHidden
+		lineageTag: 11c55a9a-0a80-5056-a014-c41a7448c92a
+		summarizeBy: none
+		sourceColumn: USD per Episode
+
+		annotation SummarizationSetBy = User
+
+	column 'Best Pack Price USD'
+		dataType: double
+		isHidden
+		lineageTag: 9e86957d-026d-502c-83f3-b1bf34a2436f
+		summarizeBy: none
+		sourceColumn: Best Pack Price USD
+
+		annotation SummarizationSetBy = User
+
+	column 'Best Pack Coins'
+		dataType: double
+		isHidden
+		lineageTag: 2f4b0f72-da64-5002-9f25-1c812f3c7870
+		summarizeBy: none
+		sourceColumn: Best Pack Coins
+
+		annotation SummarizationSetBy = User
+
+	column 'Locked Episodes'
+		dataType: double
+		isHidden
+		lineageTag: 50133b25-4ffe-588e-a1a6-e88299c32c59
+		summarizeBy: none
+		sourceColumn: Locked Episodes
+
+		annotation SummarizationSetBy = User
+
+	column 'Locked Episodes Source'
+		dataType: string
+		isHidden
+		lineageTag: 84939002-0970-5c07-be45-4485527187e7
+		summarizeBy: none
+		sourceColumn: Locked Episodes Source
+
+		annotation SummarizationSetBy = User
+
+	column 'USD per Episode Best Pack'
+		dataType: double
+		isHidden
+		lineageTag: 977e6a31-da10-50fc-8b47-016d519dc61d
+		summarizeBy: none
+		sourceColumn: USD per Episode Best Pack
+
+		annotation SummarizationSetBy = User
+
+	partition Fact_PriceCheck = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_PriceCheck.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"App", type text}, {"Coins per Episode", type number}, {"Pack Price USD", type number}, {"Pack Coins", type number}, {"Best Pack Price USD", type number}, {"Best Pack Coins", type number}, {"Weekly VIP USD", type number}, {"Checked On", type text}, {"Locked Episodes", type number}, {"Locked Episodes Source", type text}, {"USD per Episode", type number}, {"USD per Episode Best Pack", type number}}, "en-US")
+				in
+				    Typed
+
+		annotation PBI_ResultType = Table
+

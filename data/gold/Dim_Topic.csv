@@ -1,0 +1,11 @@
+Topic,Topic Order,Topic Group,Precision,Recall,Validation Count,Reliable
+Paywall & Coins,1,Paying,0.833,0.814,43,Yes
+Price & Value,2,Paying,0.923,0.706,17,Yes
+Ads,3,Paying,0.917,0.957,46,Yes
+Subscription & Billing,4,Paying,0.944,0.944,18,Yes
+Trust & Scam,5,Paying,1.0,0.75,28,Yes
+Story & Content,6,Watching,0.755,0.755,49,Yes
+App Problems,7,Watching,0.571,0.25,16,Indicative only
+Translation & Dubbing,8,Watching,,,0,Too few to test
+AI-made Content,9,Watching,1.0,1.0,3,Too few to test
+Customer Support,10,Watching,1.0,1.0,3,Too few to test

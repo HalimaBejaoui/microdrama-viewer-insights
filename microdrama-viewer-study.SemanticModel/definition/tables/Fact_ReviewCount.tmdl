@@ -1,0 +1,134 @@
+/// Public reviews by app, store, country, month, rating and language group. Dec 2025 to Nov 2026.
+table Fact_ReviewCount
+	lineageTag: 57171bf6-afff-57cc-85af-d24f9370e580
+
+	column App
+		dataType: string
+		isHidden
+		lineageTag: 9f87c62c-ef53-5570-92f1-c8d8a586cbc1
+		summarizeBy: none
+		sourceColumn: App
+
+		annotation SummarizationSetBy = User
+
+	column Store
+		dataType: string
+		isHidden
+		lineageTag: d66c496f-4b9f-5511-ba9d-ebe63ae7682a
+		summarizeBy: none
+		sourceColumn: Store
+
+		annotation SummarizationSetBy = User
+
+	column 'Country Code'
+		dataType: string
+		isHidden
+		lineageTag: 8db43900-5045-5a0f-9de2-99a55b5bf08a
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 4ac5937e-0df2-5866-b2f1-242a33889b6f
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Rating
+		dataType: int64
+		isHidden
+		lineageTag: 8887cec1-0aa7-5a98-b712-72461c681228
+		summarizeBy: none
+		sourceColumn: Rating
+
+		annotation SummarizationSetBy = User
+
+	column 'Language Group'
+		dataType: string
+		lineageTag: 2919a45f-222f-5f2b-9a92-429fd2a44500
+		summarizeBy: none
+		sourceColumn: Language Group
+
+		annotation SummarizationSetBy = User
+
+	column Length
+		dataType: string
+		lineageTag: b1fab43d-f5ec-5755-ae9f-248f8d89157e
+		summarizeBy: none
+		sourceColumn: Length
+
+		annotation SummarizationSetBy = User
+
+	column Reviews
+		dataType: int64
+		isHidden
+		lineageTag: 8b266d08-0354-5b3f-bdfd-5b6635ec7d43
+		summarizeBy: none
+		sourceColumn: Reviews
+
+		annotation SummarizationSetBy = User
+
+	column Words
+		dataType: int64
+		isHidden
+		lineageTag: 1eeea64c-e762-5156-bc70-87faa52512a2
+		summarizeBy: none
+		sourceColumn: Words
+
+		annotation SummarizationSetBy = User
+
+	column 'Helpful Votes'
+		dataType: int64
+		isHidden
+		lineageTag: 5dd7b478-224b-50ae-a13b-fee13a0b91cd
+		summarizeBy: none
+		sourceColumn: Helpful Votes
+
+		annotation SummarizationSetBy = User
+
+	column 'Paying Mentions'
+		dataType: int64
+		isHidden
+		lineageTag: 2b131587-28d3-5f6d-b8cf-ac7e4844529d
+		summarizeBy: none
+		sourceColumn: Paying Mentions
+
+		annotation SummarizationSetBy = User
+
+	column 'Story Mentions'
+		dataType: int64
+		isHidden
+		lineageTag: 67a98cba-6d46-5dcf-971c-c7e0ef790789
+		summarizeBy: none
+		sourceColumn: Story Mentions
+
+		annotation SummarizationSetBy = User
+
+	column 'Story and Paying Mentions'
+		dataType: int64
+		isHidden
+		lineageTag: 00ce98ab-c777-5491-97c2-6a614d041b32
+		summarizeBy: none
+		sourceColumn: Story and Paying Mentions
+
+		annotation SummarizationSetBy = User
+
+	partition Fact_ReviewCount = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_ReviewCount.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"App", type text}, {"Store", type text}, {"Country Code", type text}, {"Month", type date}, {"Rating", Int64.Type}, {"Language Group", type text}, {"Length", type text}, {"Reviews", Int64.Type}, {"Words", Int64.Type}, {"Helpful Votes", Int64.Type}, {"Paying Mentions", Int64.Type}, {"Story Mentions", Int64.Type}, {"Story and Paying Mentions", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+		annotation PBI_ResultType = Table
+
